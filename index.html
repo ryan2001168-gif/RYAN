@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>員工打卡</title>
+<script>
+/* ===== 架設時只需要改這兩行 ===== */
+const LIFF_ID = '2013477482-IW0mo4RC';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxTGysSVAARnQnPkAJI2RNvPJEvAjKwsYicOytgx0ptAhqaOeYnIXI_hs0Oknpmw3rZ/exec';
+/* ================================= */
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1020);--ink:light-dark(#14172b,#f1f2f8);--dim:light-dark(#5b5f73,#a9adc2);--line:light-dark(#d8dae4,#343850);--brand:light-dark(#202a5f,#b9c2ff);--on:light-dark(#fff,#10142f);--red:light-dark(#c8102e,#ff7488);--redbg:light-dark(#fdecee,#3a1620)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+header{padding:18px 20px;background:#202a5f;color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between}header img{height:22px;display:block}
+main{max-width:480px;margin:auto;padding:22px 20px 96px}h1{font-size:27px;line-height:1.25;margin:0}h2{font-size:20px;margin:26px 0 4px}p{margin:0}
+.dim{color:var(--dim)}.small{font-size:15px}.bad{color:var(--red);font-weight:700}.num{font-variant-numeric:tabular-nums}
+#clock{font-size:80px;font-weight:800;line-height:1;letter-spacing:-.03em;margin:26px 0 4px}
+button,input,select{font:inherit;color:inherit;min-height:48px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 16px;width:100%}button{font-weight:700;cursor:pointer}button:disabled{opacity:.5}
+.go{background:var(--brand);color:var(--on);border-color:var(--brand)}.punch{min-height:96px;font-size:28px;margin-top:18px}.link{border:0;color:var(--dim);font-weight:500;text-decoration:underline}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);margin-top:20px}.pair div{padding:12px 0}.pair b{display:block;font-size:28px;line-height:1.2}
+.note{background:light-dark(#eceef6,#1c2038);padding:12px 14px;border-radius:8px;margin-top:14px}form{display:grid;gap:14px;margin-top:18px}label{display:grid;gap:4px;color:var(--dim);font-size:15px}label>*{color:var(--ink);font-size:17px}
+.li{display:grid;grid-template-columns:4.2em 1fr auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.li button{width:auto;min-height:44px}
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav button{border:0;border-radius:0;min-height:58px}nav [aria-current=true]{box-shadow:inset 0 4px var(--brand)}
+.note.bad{background:var(--redbg)}dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#0009}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+</style></head><body>
+<header><img alt="TEAMBROS" src="data:image/png;base64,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"><small>員工打卡</small></header>
+<main id="app"><p>載入中…</p></main><nav id="nav" hidden></nav><dialog id="dlg"></dialog>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),WD='日一二三四五六';
+let D=null,tab='punch',off=0,busy='',msg='',bad=false;
+const LV={特:'特休',補休:'補休',喪假:'喪假',病假:'病假',事假:'事假',公假:'公假'},pad=n=>String(n).padStart(2,'0');
+const shift=c=>D.codes[c]||(/^\d\d:\d\d-\d\d:\d\d$/.test(c)?c.split('-'):null),sname=c=>{const t=shift(c);return t?(D.codes[c]?c+' 班　':'')+t[0]+'–'+t[1]:LV[c]||'休假'};
+/* 顯示時間以伺服器（台灣時間）為準 */
+const now=()=>new Date(Date.now()+off).toISOString(),today=()=>now().slice(0,10),hm=()=>now().slice(11,16),wd=d=>WD[new Date(d+'T00:00:00Z').getUTCDay()],lab=d=>`${+d.slice(5,7)}/${+d.slice(8)}（${wd(d)}）`;
+const plan=d=>D.plan[d.slice(0,7)]?.[+d.slice(8)]||'',rec=d=>D.rec[d.slice(0,7)]?.[+d.slice(8)]||{};
+async function api(action,data={}){
+  const token=liff.getIDToken();const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action,token,...data})});const j=await r.json();
+  if(!j.ok){if(j.code==='AUTH'){let n=0;try{n=+sessionStorage.getItem('re')||0;sessionStorage.setItem('re',n+1)}catch{n=9}if(n<1){liff.logout();liff.login({redirectUri:location.href});return new Promise(()=>{})}}const e=Error(j.msg);e.pub=1;throw e}
+  try{sessionStorage.removeItem('re')}catch{}
+  D=j;if(j.now)off=Date.parse(j.now.replace(' ','T')+'Z')-Date.now();return j}
+const where=()=>new Promise(ok=>{if(!navigator.geolocation)return ok({});navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),()=>ok({}),{enableHighAccuracy:true,timeout:12000,maximumAge:0})});
+function draw(){
+  $('nav').hidden=!D?.bound;$('nav').innerHTML=[['punch','打卡'],['plan','班表'],['log','紀錄']].map(([k,t])=>`<button data-tab="${k}" aria-current="${tab===k}">${t}</button>`).join('');
+  const note=msg?`<p class="note ${bad?'bad':''}" role="status">${esc(msg)}</p>`:'';let h='';
+  if(!D.bound)h=`<h1>綁定員工帳號</h1><p class="dim">只需要綁定一次，之後打開就會認得您。</p><form id="bind"><label>員工編號<input id="bid" required autocomplete="off" autocapitalize="characters"></label><label>主管給您的 6 位數驗證碼<input id="bcode" required inputmode="numeric" maxlength="6" autocomplete="off"></label><button class="go" ${busy?'disabled':''}>${busy||'完成綁定'}</button></form>${note}`;
+  else if(tab==='punch'){const d=today(),r=rec(d),f=r.in||r.out?'out':'in',c=plan(d);
+    h=`<p class="dim">${esc(D.me.name)}　${lab(d)}　${esc(D.me.venue)}</p><h1>${D.plan[d.slice(0,7)]?esc(sname(c)):'班表尚未發布'}</h1><div id="clock" class="num">${hm()}</div>
+    <button class="go punch" data-punch="${f}" ${busy?'disabled':''}>${busy||(f==='in'?'上班打卡':r.out?'更新下班時間':'下班打卡')}</button>${note}
+    <div class="pair num"><div><span class="dim small">上班</span><b>${r.in||'--:--'}</b></div><div><span class="dim small">下班</span><b>${r.out||'--:--'}</b></div></div>
+    ${f==='in'?'<button class="link" data-punch="out">忘了打上班卡，直接打下班卡</button>':''}<p class="small dim" style="margin-top:12px">按下打卡時會取得一次目前位置，不會持續追蹤。</p>`}
+  else if(tab==='plan'){h='<h1>我的班表</h1>'+Object.keys(D.plan).filter(m=>m>=today().slice(0,7)).map(m=>{const p=D.plan[m],k=p?Object.keys(p).map(Number).sort((a,b)=>a-b).map(n=>m+'-'+pad(n)).filter(x=>x>=today()):[];return`<h2>${+m.slice(5)} 月</h2>${!p?'<p class="dim">尚未發布</p>':k.map(x=>`<div class="li"><b class="num">${+x.slice(5,7)}/${+x.slice(8)}</b><span>週${wd(x)}　${esc(sname(plan(x)))}</span></div>`).join('')||'<p class="dim">沒有排班</p>'}`}).join('')}
+  else{const t=today(),all=Object.keys(D.rec).sort().reverse().flatMap(m=>{const s=new Set([...Object.keys(D.rec[m]),...Object.keys(D.plan[m]||{}).filter(n=>shift(D.plan[m][n]))]);return[...s].map(n=>m+'-'+pad(n)).filter(x=>x<=t&&(x>=D.start||rec(x).in||rec(x).out)).sort().reverse()});
+    h=`<h1>打卡紀錄</h1>${note}${all.map(x=>{const r=rec(x),past=x<t&&x>=D.start,mi=past&&(!r.in||!r.out);return`<div class="li"><b class="num">${+x.slice(5,7)}/${+x.slice(8)}</b><span class="num">${r.in||(past?'<span class="bad">未打卡</span>':'--:--')} – ${r.out||(past?'<span class="bad">未打卡</span>':'--:--')}${r.req?'<br><span class="small dim">補登申請中</span>':r.fixed?'<br><span class="small dim">主管已補登</span>':''}</span>${mi&&!r.req?`<button data-req="${x}">補登</button>`:''}</div>`}).join('')||'<p class="dim">還沒有紀錄</p>'}`}
+  $('app').innerHTML=h}
+async function run(label,fn){if(busy)return;busy=label;msg='';draw();try{const j=await fn();msg=j?.msg?(j.far?`${j.msg}。${j.far}，這筆會請主管確認。`:j.msg):'';bad=!!j?.far}catch(e){msg=e.pub?e.message:'連線失敗，請確認網路後再試一次。打卡是否成功請看下方時間。';bad=true}busy='';draw()}
+const punch=k=>run('定位中…',async()=>{const p=await where();busy='送出中…';draw();return api('punch',{kind:k,...p})});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){tab=b.dataset.tab;msg='';draw()}
+  else if(b.dataset.punch){const k=b.dataset.punch,t=shift(plan(today()));if(k==='out'&&t&&hm()<t[1]&&hm()>='04:00'){$('dlg').innerHTML=`<h1>現在就下班？</h1><p style="margin-top:8px">今天排到 ${t[1]}，現在是 ${hm()}。</p><div class="two"><button data-close>取消</button><button class="go" data-sure>確定下班打卡</button></div>`;$('dlg').showModal()}else punch(k)}
+  else if('sure' in b.dataset){$('dlg').close();punch('out')}else if('close' in b.dataset)$('dlg').close();
+  else if(b.dataset.req){const x=b.dataset.req,r=rec(x);$('dlg').innerHTML=`<h1>申請補登 ${lab(x)}</h1><form id="req" data-d="${x}"><label>補登項目<select id="rf">${r.in?'':'<option value="in">上班</option>'}${r.out?'':'<option value="out">下班</option>'}</select></label><label>實際時間<input id="rt" type="time" required></label><label>原因<input id="rw" required maxlength="200"></label><button class="go">送出申請</button><button type="button" data-close>取消</button></form>`;$('dlg').showModal()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='bind'){const id=$('bid').value,code=$('bcode').value;run('綁定中…',()=>api('bind',{id,code}))}
+  if(e.target.id==='req'){const d={date:e.target.dataset.d,f:$('rf').value,t:$('rt').value,why:$('rw').value};$('dlg').close();run('送出中…',()=>api('req',d))}});
+setInterval(()=>{const c=$('clock');if(c&&D)c.textContent=hm()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D?.bound&&!busy&&!$('dlg').open)api('me').then(draw).catch(()=>{})});
+(async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn())return liff.login({redirectUri:location.href});await api('me');draw()}catch(e){$('app').innerHTML='<h1>打不開打卡頁</h1><p style="margin:8px 0 16px"></p><button class="go" onclick="location.reload()">重新整理</button>';$('app').querySelector('p').textContent=e.pub?e.message:'請確認網路後重新整理。如果一直出現，請通知主管。'}})();
+}
+</script></body></html>
